@@ -1,5 +1,6 @@
 ﻿using BepInEx;
 using BepInEx.Configuration;
+using EFT.CameraControl;
 using shadowflickerfix.patches;
 using shadowflickerfix.Helpers;
 using System;
@@ -102,7 +103,7 @@ namespace shadowflickerfix
                     EFSR2Mode lastFSR = SetAntiAliasingPatch.lastFSR2Mode;
                     EFSR3Mode lastFSR3 = SetAntiAliasingPatch.lastFSR3Mode;
 
-                    CameraClass.Instance.SetAntiAliasing(lastAntiAliasing, lastDlss, lastFSR, lastFSR3);
+                    CameraManager.Instance.SetAntiAliasing(lastAntiAliasing, lastDlss, lastFSR, lastFSR3);
                 }
             }
         }

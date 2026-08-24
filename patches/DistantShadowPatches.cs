@@ -1,4 +1,5 @@
 ﻿using EFT;
+using EFT.CameraControl;
 using EFT.Settings.Graphics;
 using shadowflickerfix.Helpers;
 using SPT.Reflection.Patching;
@@ -36,11 +37,11 @@ namespace shadowflickerfix.patches
 
         protected override MethodBase GetTargetMethod()
         {
-            return typeof(CameraClass).GetMethod(nameof(CameraClass.SetAntiAliasing));
+            return typeof(CameraManager).GetMethod(nameof(CameraManager.SetAntiAliasing));
         }
 
         [PatchPostfix]
-        public static void PostPatchfix(CameraClass __instance, EAntialiasingMode quality, EDLSSMode dlssMode, EFSR2Mode fsr2Mode, EFSR3Mode fsr3Mode)
+        public static void PostPatchfix(CameraManager __instance, EAntialiasingMode quality, EDLSSMode dlssMode, EFSR2Mode fsr2Mode, EFSR3Mode fsr3Mode)
         {
             PostProcessLayer ppLayer = Util.GetPostProcessLayer();
             SubpixelMorphologicalAntialiasing smaa = ppLayer.subpixelMorphologicalAntialiasing;
@@ -51,7 +52,7 @@ namespace shadowflickerfix.patches
             lastFSR2Mode = fsr2Mode;
             lastFSR3Mode = fsr3Mode;
 
-            if (Plugin.SMAAEnabled.Value == true)
+            if (Plugin.SMAAEnabled.Value)
             {
                 ppLayer.antialiasingMode = PostProcessLayer.Antialiasing.SubpixelMorphologicalAntialiasing;
                 smaa.quality = Plugin.SMAAQuality.Value;
