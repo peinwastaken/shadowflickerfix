@@ -209,7 +209,7 @@ namespace shadowflickerfix
                     new ConfigurationManagerAttributes { Order = 880 }
                 ));
 
-            TAASharpness = Config.Bind(antialias, "TAA Sharpness", 0.5f, new ConfigDescription(
+            TAASharpness = Config.Bind(antialias, "TAA Sharpness", 0.01f, new ConfigDescription(
                     "Changes TAA sharpness. This sharpens the image while in motion and is thus very unstable at higher values.",
                     new AcceptableValueRange<float>(0.01f, 1f),
                     new ConfigurationManagerAttributes { Order = 870 }
