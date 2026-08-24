@@ -18,7 +18,7 @@ namespace shadowflickerfix
         High = 4,
     }
 
-    [BepInPlugin("com.pein.shadowflickerfix", "Shadow Flicker Fix", "1.5.2")]
+    [BepInPlugin("com.pein.shadowflickerfix", "Shadow Flicker Fix", "1.5.3")]
     public class Plugin : BaseUnityPlugin
     {
         // Distant Shadows
